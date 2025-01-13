@@ -1,0 +1,160 @@
+/* body{
+  background: burlywood;
+} */
+
+main {
+  /* background: url('./img/background.jpeg') repeat; */
+  background-color: blanchedalmond;
+  justify-items: center;
+  width: 100%;
+  margin: 0 0;
+}
+
+.boxHeader {
+  display: flex;
+  margin-bottom: 20px;
+}
+@media screen and (max-width: 480px){
+  .boxHeader {
+    flex-direction: column;
+  }
+}
+
+.middleBoxHeader {
+  display: flex;
+  flex-direction: column;
+  padding: 10px;
+  justify-content: space-around;
+}
+
+.boxRight {
+  display: none;
+  flex-direction: column;
+  padding: 5px;
+
+  justify-content: space-around;
+  /* align-content: center; */
+}
+
+.boxRound {
+  width: 100%;
+  font-weight:bold;
+  font-size: 24px;
+  text-align: center;
+  padding: 10px;
+}
+
+.boxRepeatNew {
+  border: 2px solid rgb(0, 80, 0);
+  background: rgb(0, 180, 0);
+  color: #FFF;
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 7px;
+  font-weight:bold;
+  font-size: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.level-on {
+  border: 2px solid rgb(80, 0, 0);
+  background: rgb(180, 0, 0);
+  color: #FFF;
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 7px;
+  font-weight:bold;
+  font-size: 24px;
+  text-align: center;
+  cursor: pointer;
+/* align-self: center; */
+}
+
+.level-off:hover {
+  background: rgb(0, 250, 0);
+  color: #FFF;
+}
+
+.level-off {
+  border: 2px solid rgb(0, 80, 0);
+  background: rgb(0, 180, 0);
+  color: #FFF;
+  border-radius: 5px;
+  padding: 5px;
+  margin-bottom: 7px;
+  font-weight:bold;
+  font-size: 24px;
+  text-align: center;
+  cursor: pointer;
+/* align-self: center; */
+}
+
+.btnStart {
+  /* margin: 5px; */
+  height: 35px;
+  color: #FFF;
+  background: #181C29;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.btnStart:hover {
+  background-color: #FFF;
+  color: black;
+}
+
+.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* .new-game {
+ 
+} */
+
+.string {
+  height: 50px;
+  width: 400px;
+  margin: 10px;
+  border: 2px solid;
+  font-size: 24px;
+  text-align: center;
+  align-content: center;
+  font-weight: 600;
+max-width: 100%;
+}
+
+
+.keyboard {
+  /* display: flex; */
+  border: 3px solid red;
+  padding: 10px;
+  /* max-width: 100%; */
+  justify-content: center;
+}
+
+.boxNumbers, .boxKeys {
+  display: flex;
+  /* flex-direction: column; */
+  flex-wrap: wrap;
+  justify-content: center;
+  /* width: 100% */
+}
+
+.key {
+  border: 1px solid black;
+  border-radius: 3px;
+  background-color: bisque;
+  padding: 10px;
+  margin: 2px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out, color 0.3s ease-in-out;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.key.keyActive {
+  background-color: blue;
+  color: white;
+}
