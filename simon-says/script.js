@@ -1,5 +1,5 @@
-import cons from "./test.js";
-cons("Test Module working");
+// import cons from "./test.js";
+// cons("Test Module working");
 
 function newElement(tag = "div", text = "", parent = null, classes = []) {
   const element = document.createElement(tag);
@@ -14,33 +14,89 @@ function newElement(tag = "div", text = "", parent = null, classes = []) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  let isProcessing = false;
+  let level = 0;
+  let genSet = "";
+  let templateString = "";
+  let enterString = "";
+  let keyCount = 0;
+  let pressedIndex = 0;
+  let isError = false;
+
   function newGame() {
     //обновить раунд, стереть текст, показать кнопку старт, скрыть правые кнопки
     round = 0;
     templateString = "";
     enterString = "";
+    keyCount = 0;
+    isError = false;
     txtEnter.textContent = "";
-    txtTemplate.textContent = "";
+    // txtTemplate.textContent = "";
     boxMiddle.classList.remove("disabled");
     btnStart.style.display = "block";
     boxRepeat.classList.remove("disabled");
-    toggleLevels(lowLevel);
+    // toggleLevels(lowLevel);
     boxRight.style.display = "none";
+    lblTemplate.textContent = "Enter the sequence";
+    lblTemplate.style.color = "black";
+  }
+
+  function nextRound() {
+    keyCount = 0;
+    round += 1;
+    boxRound.textContent = "Round: " + round;
+    boxRepeat.classList.remove("disabled");
+    txtEnter.textContent = "";
+    lblTemplate.textContent = "Enter the sequence";
+    lblTemplate.style.color = "black";
+
+    // генерируем строку
+    function genString(length, charSet) {
+      let result = "";
+      for (let i = 0; i < length; i += 1) {
+        const i = Math.floor(Math.random() * charSet.length);
+        result += charSet[i];
+      }
+      console.log(result);
+      return result;
+    }
+
+    templateString = genString(round * 2, genSet);
+    // txtTemplate.textContent = templateString;
+    // Симуляция ввода
+    simKeyDown(templateString);
+  }
+
+  async function simKeyDown(str) {
+    let index = 0;
+    isProcessing = true;
+    for (let ch of str) {
+      if (nums.includes(ch)) {
+        index = nums.indexOf(ch) + 1;
+        btnNum[index].classList.add("keyActive");
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        btnNum[index].classList.remove("keyActive");
+      }
+      if (keys.includes(ch)) {
+        index = keys.indexOf(ch);
+        btnKey[index].classList.add("keyActive");
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        btnKey[index].classList.remove("keyActive");
+      }
+    }
+    isProcessing = false;
   }
 
   const body = document.body;
-
   const main = document.createElement("main");
   main.classList.add("main");
   body.append(main);
   const header1 = document.createElement("h1");
 
   header1.textContent = "Simon says";
-  // header1.classList.add('');
   main.append(header1);
 
   const boxHeader = newElement("div", "", main, ["boxHeader"]);
-  // main.append(boxHeader);
 
   const imgHeader = newElement("div", "", boxHeader);
   const img = newElement("img", "", imgHeader);
@@ -53,7 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const midLevel = newElement("div", "Medium", boxMiddle, ["level-off"]);
   const hiLevel = newElement("div", "Hard", boxMiddle, ["level-off"]);
 
-  let level = 0;
   function toggleLevels(activ) {
     // console.log(activ);
     lowLevel.classList.remove("level-on");
@@ -90,49 +145,56 @@ document.addEventListener("DOMContentLoaded", () => {
   const boxRight = newElement("div", "", boxHeader, ["boxRight"]);
   let round = 0;
   const boxRound = newElement("div", "Round: " + round, boxRight, ["boxRound"]);
-  const boxRepeat = newElement("div", "Repeat the sequence", boxRight, [
-    "boxRepeatNew",
-    "level-off",
-  ]);
-  boxRepeat.addEventListener("click", () => {
-    boxRepeat.classList.add("disabled");
-  });
 
   const boxNewGame = newElement("div", "New game", boxRight, [
-    "boxRepeatNew",
+    "boxRepeatNewNext",
     "level-off",
   ]);
   boxNewGame.addEventListener("click", () => newGame());
+
+  const boxRepeat = newElement("div", "Repeat the sequence", boxRight, [
+    "boxRepeatNewNext",
+    "level-off",
+  ]);
+
+  boxRepeat.addEventListener("click", () => {
+    boxRepeat.classList.add("disabled");
+    isError = false;
+    enterString = "";
+    keyCount = 0;
+    txtEnter.textContent = "";
+    lblTemplate.textContent = "Enter the sequence";
+    lblTemplate.style.color = "black";
+    simKeyDown(templateString);
+  });
+
+  const boxNext = newElement("div", "Next", boxRight, [
+    "boxRepeatNewNext",
+    "level-off",
+  ]);
+  boxNext.style.display = "none";
+  boxNext.addEventListener("click", () => {
+    nextRound();
+    boxNext.style.display = "none";
+    boxRepeat.style.display = "block";
+  });
 
   const btnStart = newElement("button", "Start !", boxMiddle, [
     "btnStart",
     "btnStart:hover",
   ]);
 
-  let templateString = "";
-  const lblTemplate = newElement("div", "Enter this sequence: ", main, []);
-  const txtTemplate = newElement("div", templateString, main, ["string"]);
-
-  let enterString = "";
+  const lblTemplate = newElement("div", "Enter the sequence", main, ["label"]);
+  // const txtTemplate = newElement("div", templateString, main, ["string"]);
   const txtEnter = newElement("div", enterString, main, ["string"]);
 
   btnStart.addEventListener("click", () => {
     boxMiddle.classList.add("disabled");
     btnStart.style.display = "none";
-    round += 1;
-    boxRound.textContent = "Round: " + round;
     boxRight.style.display = "flex";
+    boxRepeat.style.display = "block";
+    boxNext.style.display = "none";
 
-    // генерируем строку
-    function genString(length, charSet) {
-      let result = "";
-      for (let i = 0; i < length; i += 1) {
-        const i = Math.floor(Math.random() * charSet.length);
-        result += charSet[i];
-      }
-      return result;
-    }
-    let genSet = "";
     switch (level) {
       case 0: {
         genSet = nums;
@@ -149,17 +211,12 @@ document.addEventListener("DOMContentLoaded", () => {
       default:
         break;
     }
-    templateString = genString(round + 1, genSet);
-    txtTemplate.textContent = templateString;
+    nextRound();
   });
 
   body.onkeydown = keyDown;
-  let keyCount = 0;
-  // let prefix = "";
-  let isProcessing = false;
-  let pressedIndex = 0;
   async function keyDown(e) {
-    if (isProcessing) return;
+    if (isProcessing || isError) return;
     // рисуем нажатие
     if (templateString.length > keyCount) {
       // если строка не закончена
@@ -174,7 +231,11 @@ document.addEventListener("DOMContentLoaded", () => {
           keyCount += 1;
         } else {
           // ошибка
-          console.log("e.code=" + e.code, templateString[keyCount]);
+          // console.log(isError + " e.code=" + e.code, templateString[keyCount]);
+          txtEnter.textContent += e.code[5];
+          isError = true;
+          lblTemplate.textContent = "Error !";
+          lblTemplate.style.color = "red";
         }
         isProcessing = true;
         btnNum[pressedIndex].classList.add("keyActive");
@@ -182,17 +243,21 @@ document.addEventListener("DOMContentLoaded", () => {
         btnNum[pressedIndex].classList.remove("keyActive");
         isProcessing = false;
       }
-      if (keys.includes(templateString[keyCount])) {
+      if (keys.includes(e.code[3])) {
         // если буква
         if (level === 0) return;
-        pressedIndex = keys.indexOf(e.code[3]) + 1;
-        if (pressedIndex === keys.indexOf(templateString[keyCount]) + 1) {
+        pressedIndex = keys.indexOf(e.code[3]);
+        if (pressedIndex === keys.indexOf(templateString[keyCount])) {
           // нажата именно та буква
           txtEnter.textContent += templateString[keyCount];
           keyCount += 1;
         } else {
           // ошибка
-          console.log("e.code=" + e.code, templateString[keyCount]);
+          // console.log(isError + " e.code=" + e.code, templateString[keyCount]);
+          txtEnter.textContent += e.code[3];
+          isError = true;
+          lblTemplate.textContent = "Error !";
+          lblTemplate.style.color = "red";
         }
         isProcessing = true;
         btnKey[pressedIndex].classList.add("keyActive");
@@ -200,15 +265,20 @@ document.addEventListener("DOMContentLoaded", () => {
         btnKey[pressedIndex].classList.remove("keyActive");
         isProcessing = false;
       }
-      // нажата не буква и не цифра
-    } else {
-      // победа:
-      newGame();
+      if (templateString.length === keyCount)
+        if (round < 2) {
+          boxRepeat.style.display = "none";
+          boxNext.style.display = "block";
+          lblTemplate.textContent = "Exellent! Press 'Next' to continue";
+          // nextRound();
+        } else {
+          boxRepeat.classList.add("disabled");
+          lblTemplate.textContent = "You Win !!!";
+        }
     }
   }
 
   const boxKeyboard = newElement("div", "", main, ["keyboard"]);
-  // boxKeyboard.style.display = "none";
   const boxNumbers = newElement("div", "", boxKeyboard, ["boxNumbers"]);
   const boxKeys = newElement("div", "", boxKeyboard, ["boxKeys"]);
   boxNumbers.style.display = "flex";

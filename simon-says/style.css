@@ -1,10 +1,11 @@
-/* body{
+ body{
   background: burlywood;
-} */
+    /* margin: 0 0; */
+} 
 
 main {
   /* background: url('./img/background.jpeg') repeat; */
-  background-color: blanchedalmond;
+  /* background-color: blanchedalmond; */
   justify-items: center;
   width: 100%;
   margin: 0 0;
@@ -23,7 +24,7 @@ main {
 .middleBoxHeader {
   display: flex;
   flex-direction: column;
-  padding: 10px;
+  padding: 0 10px 0 10px;
   justify-content: space-around;
 }
 
@@ -31,9 +32,8 @@ main {
   display: none;
   flex-direction: column;
   padding: 5px;
-
   justify-content: space-around;
-  /* align-content: center; */
+  align-items: center;
 }
 
 .boxRound {
@@ -41,20 +41,21 @@ main {
   font-weight:bold;
   font-size: 24px;
   text-align: center;
-  padding: 10px;
+  padding: 12px;
 }
 
-.boxRepeatNew {
+.boxRepeatNewNext {
   border: 2px solid rgb(0, 80, 0);
   background: rgb(0, 180, 0);
   color: #FFF;
   border-radius: 5px;
-  padding: 5px;
-  margin-bottom: 7px;
+  /* padding: 5px; */
+  /* margin-bottom: 7px; */
   font-weight:bold;
   font-size: 24px;
   text-align: center;
   cursor: pointer;
+  width: 120px;
 }
 
 .level-on {
@@ -68,7 +69,6 @@ main {
   font-size: 24px;
   text-align: center;
   cursor: pointer;
-/* align-self: center; */
 }
 
 .level-off:hover {
@@ -87,11 +87,12 @@ main {
   font-size: 24px;
   text-align: center;
   cursor: pointer;
-/* align-self: center; */
 }
 
 .btnStart {
   /* margin: 5px; */
+  font-size: 18px;
+  font-weight: 600;
   height: 35px;
   color: #FFF;
   background: #181C29;
@@ -109,9 +110,11 @@ main {
   cursor: not-allowed;
 }
 
-/* .new-game {
- 
-} */
+.label {
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+}
 
 .string {
   height: 50px;
@@ -125,21 +128,16 @@ main {
 max-width: 100%;
 }
 
-
 .keyboard {
-  /* display: flex; */
   border: 3px solid red;
   padding: 10px;
-  /* max-width: 100%; */
   justify-content: center;
 }
 
 .boxNumbers, .boxKeys {
   display: flex;
-  /* flex-direction: column; */
   flex-wrap: wrap;
   justify-content: center;
-  /* width: 100% */
 }
 
 .key {
@@ -155,6 +153,6 @@ max-width: 100%;
 }
 
 .key.keyActive {
-  background-color: blue;
+  background-color: green;
   color: white;
 }
