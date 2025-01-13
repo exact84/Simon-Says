@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let isError = false;
 
   function newGame() {
+    if (isProcessing) return;
     //обновить раунд, стереть текст, показать кнопку старт, скрыть правые кнопки
     round = 0;
     templateString = "";
@@ -71,16 +72,17 @@ document.addEventListener("DOMContentLoaded", () => {
     let index = 0;
     isProcessing = true;
     for (let ch of str) {
+      await new Promise((resolve) => setTimeout(resolve, 150));
       if (nums.includes(ch)) {
         index = nums.indexOf(ch) + 1;
         btnNum[index].classList.add("keyActive");
-        await new Promise((resolve) => setTimeout(resolve, 400));
+        await new Promise((resolve) => setTimeout(resolve, 300));
         btnNum[index].classList.remove("keyActive");
       }
       if (keys.includes(ch)) {
         index = keys.indexOf(ch);
         btnKey[index].classList.add("keyActive");
-        await new Promise((resolve) => setTimeout(resolve, 400));
+        await new Promise((resolve) => setTimeout(resolve, 300));
         btnKey[index].classList.remove("keyActive");
       }
     }
