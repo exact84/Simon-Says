@@ -32,11 +32,9 @@ document.addEventListener("DOMContentLoaded", () => {
     keyCount = 0;
     isError = false;
     txtEnter.textContent = "";
-    // txtTemplate.textContent = "";
     boxMiddle.classList.remove("disabled");
     btnStart.style.display = "block";
     boxRepeat.classList.remove("disabled");
-    // toggleLevels(lowLevel);
     boxRight.style.display = "none";
     lblTemplate.textContent = "Enter the sequence";
     lblTemplate.style.color = "black";
@@ -63,7 +61,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     templateString = genString(round * 2, genSet);
-    // txtTemplate.textContent = templateString;
     // Симуляция ввода
     simKeyDown(templateString);
   }
@@ -112,7 +109,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const hiLevel = newElement("div", "Hard", boxMiddle, ["level-off"]);
 
   function toggleLevels(activ) {
-    // console.log(activ);
     lowLevel.classList.remove("level-on");
     lowLevel.classList.add("level-off");
     midLevel.classList.remove("level-on");
@@ -187,7 +183,6 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   const lblTemplate = newElement("div", "Enter the sequence", main, ["label"]);
-  // const txtTemplate = newElement("div", templateString, main, ["string"]);
   const txtEnter = newElement("div", enterString, main, ["string"]);
 
   btnStart.addEventListener("click", () => {
@@ -216,15 +211,16 @@ document.addEventListener("DOMContentLoaded", () => {
     nextRound();
   });
 
-  // body.onkeydown = keyDown;
-  let isKeyPressed = false;
+  let keyPressed = null;
   body.addEventListener("keydown", (e) => {
-    if (!isKeyPressed) {
-      isKeyPressed = true;
+    if (!keyPressed) {
+      keyPressed = e.code;
       keyDown(e.code);
     }
   });
-  body.addEventListener("keyup", () => (isKeyPressed = false));
+  body.addEventListener("keyup", (e) => {
+    if (keyPressed === e.code) keyPressed = null;
+  });
   async function keyDown(code) {
     if (isProcessing || isError) return;
     // рисуем нажатие
