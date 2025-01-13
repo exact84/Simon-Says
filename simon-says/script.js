@@ -214,25 +214,25 @@ document.addEventListener("DOMContentLoaded", () => {
     nextRound();
   });
 
-  body.onkeydown = keyDown;
-  async function keyDown(e) {
+  // body.onkeydown = keyDown;
+  body.addEventListener("keydown", (e) => keyDown(e.code));
+  async function keyDown(code) {
     if (isProcessing || isError) return;
     // рисуем нажатие
     if (templateString.length > keyCount) {
       // если строка не закончена
-      if (nums.includes(e.code[5])) {
+      if (nums.includes(code[5])) {
         // если нажата цифра
         if (level === 1) return;
-        // console.log(keyCount, e.key);
-        pressedIndex = nums.indexOf(e.code[5]) + 1;
+        pressedIndex = nums.indexOf(code[5]) + 1;
         if (pressedIndex === nums.indexOf(templateString[keyCount]) + 1) {
           // нажата именно та цифра
           txtEnter.textContent += templateString[keyCount];
           keyCount += 1;
         } else {
           // ошибка
-          // console.log(isError + " e.code=" + e.code, templateString[keyCount]);
-          txtEnter.textContent += e.code[5];
+          // console.log(isError + " code=" + code, templateString[keyCount]);
+          txtEnter.textContent += code[5];
           isError = true;
           lblTemplate.textContent = "Error !";
           lblTemplate.style.color = "red";
@@ -243,18 +243,18 @@ document.addEventListener("DOMContentLoaded", () => {
         btnNum[pressedIndex].classList.remove("keyActive");
         isProcessing = false;
       }
-      if (keys.includes(e.code[3])) {
+      if (keys.includes(code[3])) {
         // если буква
         if (level === 0) return;
-        pressedIndex = keys.indexOf(e.code[3]);
+        pressedIndex = keys.indexOf(code[3]);
         if (pressedIndex === keys.indexOf(templateString[keyCount])) {
           // нажата именно та буква
           txtEnter.textContent += templateString[keyCount];
           keyCount += 1;
         } else {
           // ошибка
-          // console.log(isError + " e.code=" + e.code, templateString[keyCount]);
-          txtEnter.textContent += e.code[3];
+          // console.log(isError + " code=" + code, templateString[keyCount]);
+          txtEnter.textContent += code[3];
           isError = true;
           lblTemplate.textContent = "Error !";
           lblTemplate.style.color = "red";
@@ -266,11 +266,10 @@ document.addEventListener("DOMContentLoaded", () => {
         isProcessing = false;
       }
       if (templateString.length === keyCount)
-        if (round < 2) {
+        if (round < 5) {
           boxRepeat.style.display = "none";
           boxNext.style.display = "block";
           lblTemplate.textContent = "Exellent! Press 'Next' to continue";
-          // nextRound();
         } else {
           boxRepeat.classList.add("disabled");
           lblTemplate.textContent = "You Win !!!";
@@ -294,4 +293,14 @@ document.addEventListener("DOMContentLoaded", () => {
   for (let ch of keys) {
     btnKey[keys.indexOf(ch)] = newElement("div", ch, boxKeys, ["key"]);
   }
+
+  boxKeyboard.addEventListener("click", async (e) => {
+    if (round === 0) return;
+    if (e.target.classList.contains("key")) {
+      let code = e.target.textContent;
+      if (nums.includes(code)) code = "Digit" + code;
+      if (keys.includes(code)) code = "Key" + code;
+      keyDown(code);
+    }
+  });
 });
