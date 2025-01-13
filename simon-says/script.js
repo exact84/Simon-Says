@@ -215,7 +215,14 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // body.onkeydown = keyDown;
-  body.addEventListener("keydown", (e) => keyDown(e.code));
+  let isKeyPressed = false;
+  body.addEventListener("keydown", (e) => {
+    if (!isKeyPressed) {
+      isKeyPressed = true;
+      keyDown(e.code);
+    }
+  });
+  body.addEventListener("keyup", () => (isKeyPressed = false));
   async function keyDown(code) {
     if (isProcessing || isError) return;
     // рисуем нажатие
