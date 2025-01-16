@@ -22,6 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let keyCount = 0;
   let pressedIndex = 0;
   let isError = false;
+  let ocureError = false;
 
   function newGame() {
     if (isProcessing) return;
@@ -31,6 +32,7 @@ document.addEventListener("DOMContentLoaded", () => {
     enterString = "";
     keyCount = 0;
     isError = false;
+    ocureError = false;
     txtEnter.textContent = "";
     boxMiddle.classList.remove("disabled");
     btnStart.style.display = "block";
@@ -43,6 +45,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function nextRound() {
     keyCount = 0;
     round += 1;
+    ocureError = false;
     boxRound.textContent = "Round: " + round;
     boxRepeat.classList.remove("disabled");
     txtEnter.textContent = "";
@@ -85,7 +88,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     isProcessing = false;
-    boxRepeat.classList.remove("disabled");
+    if (!ocureError) boxRepeat.classList.remove("disabled");
   }
 
   const body = document.body;
@@ -160,6 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   boxRepeat.addEventListener("click", () => {
     boxRepeat.classList.add("disabled");
     isError = false;
+    ocureError = true;
     enterString = "";
     keyCount = 0;
     txtEnter.textContent = "";
