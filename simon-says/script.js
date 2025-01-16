@@ -68,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
   async function simKeyDown(str) {
     let index = 0;
     isProcessing = true;
+    boxRepeat.classList.add("disabled");
     for (let ch of str) {
       await new Promise((resolve) => setTimeout(resolve, 150));
       if (nums.includes(ch)) {
@@ -84,6 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
     isProcessing = false;
+    boxRepeat.classList.remove("disabled");
   }
 
   const body = document.body;
@@ -244,7 +246,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         isProcessing = true;
         btnNum[pressedIndex].classList.add("keyActive");
-        await new Promise((resolve) => setTimeout(resolve, 300));
+        await new Promise((resolve) => setTimeout(resolve, 100));
         btnNum[pressedIndex].classList.remove("keyActive");
         isProcessing = false;
       }
@@ -266,7 +268,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
         isProcessing = true;
         btnKey[pressedIndex].classList.add("keyActive");
-        await new Promise((resolve) => setTimeout(resolve, 300));
+        await new Promise((resolve) => setTimeout(resolve, 100));
         btnKey[pressedIndex].classList.remove("keyActive");
         isProcessing = false;
       }
@@ -300,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   boxKeyboard.addEventListener("click", async (e) => {
-    if (round === 0) return;
+    if (round === 0 || keyPressed) return;
     if (e.target.classList.contains("key")) {
       let code = e.target.textContent;
       if (nums.includes(code)) code = "Digit" + code;
